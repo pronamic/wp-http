@@ -28,6 +28,24 @@ class ResponseTest extends TestCase {
 	public function test_response() {
 		$url = 'https://www.pronamic.nl/wp-json/wp/v2/posts';
 
+		Factory::instance()->fake(
+			$url,
+			function () {
+				return [
+					'headers'  => [
+						'content-type' => 'application/json; charset=UTF-8',
+					],
+					'body'     => '[{"id":1}]',
+					'response' => [
+						'code'    => 200,
+						'message' => 'OK',
+					],
+					'cookies'  => [],
+					'filename' => null,
+				];
+			}
+		);
+
 		$response = Http::get( $url );
 
 		$this->assertEquals( 'OK', $response->message() );
