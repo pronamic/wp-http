@@ -5,3 +5,8 @@ parameters:
 	level: max
 	paths:
 		- src/
+	ignoreErrors:
+		# Arguments are passed through unchanged, the caller is responsible for the array shape.
+		-
+			message: '#^Parameter \#2 \$args of function wp_remote_(request|get|post|head) expects array\{.+\}, array<string, mixed> given\.$#'
+			path: src/Facades/Http.php
